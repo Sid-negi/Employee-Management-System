@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Performance Logs</h1>
+{% if can_write %}<div class="card"><h2>Add review</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form2">
+<div><label>Employee</label><select name="employee_id" required><option value="">Select…</option>{% for e in emps %}<option value="{{ e.id }}">{{ e.emp_code }} – {{ e.name }}</option>{% endfor %}</select></div>
+<div><label>Review date</label><input type="date" name="review_date" value="{{ today }}" max="{{ today }}" required></div>
+<div><label>Rating (1-5)</label><select name="rating" required><option value="">Select…</option>{% for i in range(1,6) %}<option>{{ i }}</option>{% endfor %}</select></div>
+<div><label>Comments</label><input name="comments" maxlength="300"></div></div>
+<p><button class="btn">Save review</button></p></form></div>{% endif %}
+<div class="card"><table><tr><th>Date</th><th>Employee</th><th>Rating</th><th>Comments</th><th>Reviewer</th></tr>
+{% for r in rows %}<tr><td>{{ r.review_date }}</td><td>{{ r.emp_code }} – {{ r.name }}</td><td>{{ "★"*r.rating }}{{ "☆"*(5-r.rating) }}</td><td>{{ r.comments }}</td><td>{{ r.reviewer }}</td></tr>
+{% else %}<tr><td colspan="5">No reviews yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}
