@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>Recycle Bin</h1><div class="card"><table><tr><th>Code</th><th>Name</th><th>Dept</th><th></th></tr>
+{% for e in rows %}<tr><td>{{ e.emp_code }}</td><td>{{ e.name }}</td><td>{{ e.department }}</td><td>
+<form class="inline" method="post" action="{{ url_for('restore_employee', eid=e.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm">Restore</button></form></td></tr>
+{% else %}<tr><td colspan="4">Recycle bin is empty.</td></tr>{% endfor %}</table></div>
+{% endblock %}
