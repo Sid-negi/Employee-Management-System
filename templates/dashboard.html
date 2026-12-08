@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Dashboard</h1>
+<div class="grid" style="margin-bottom:16px">
+<div class="stat"><b>{{ s.employees }}</b><span>Active employees</span></div>
+<div class="stat"><b>{{ s.depts }}</b><span>Departments</span></div>
+<div class="stat"><b>₹{{ "{:,.0f}".format(s.payroll) }}</b><span>Net payroll {{ s.month }}</span></div>
+<div class="stat"><b>{{ "%.1f"|format(s.rating) if s.rating else "–" }}</b><span>Avg performance (1-5)</span></div>
+<div class="stat"><b style="font-size:15px">{{ s.backup }}</b><span>Last backup</span></div></div>
+{% if recent %}<div class="card"><h2>Recent activity</h2><table>
+<tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr>
+{% for r in recent %}<tr><td>{{ r.ts }}</td><td>{{ r.username }}</td><td>{{ r.action }}</td><td>{{ r.details }}</td></tr>{% endfor %}
+</table></div>{% endif %}
+{% endblock %}
