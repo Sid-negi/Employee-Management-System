@@ -1,0 +1,10 @@
+# Optional: one-click deploy on Render.com (free web service).
+services:
+  - type: web
+    name: bbat104-ems
+    runtime: python
+    buildCommand: pip install -r requirements.txt gunicorn
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
