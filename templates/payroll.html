@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Payroll</h1>
+<div class="card"><form class="row" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div><label>Month (YYYY-MM)</label><input name="month" value="{{ month }}" pattern="\d{4}-(0[1-9]|1[0-2])" required></div>
+<button class="btn" formmethod="get">View</button>
+{% if can_write %}<button class="btn">Generate payroll for all employees</button>{% endif %}</form>
+<p style="font-size:13px;color:var(--mut)">HRA = 20% of basic · PF = 12% of basic · Tax = 5% of gross if above ₹30,000, 10% if above ₹50,000.</p></div>
+<div class="card"><table><tr><th>Code</th><th>Name</th><th>Basic</th><th>HRA</th><th>Gross</th><th>PF</th><th>Tax</th><th>Net pay</th></tr>
+{% for r in rows %}<tr><td>{{ r.emp_code }}</td><td>{{ r.name }}</td><td>{{ "{:,.2f}".format(r.basic) }}</td><td>{{ "{:,.2f}".format(r.hra) }}</td><td>{{ "{:,.2f}".format(r.gross) }}</td><td>{{ "{:,.2f}".format(r.pf) }}</td><td>{{ "{:,.2f}".format(r.tax) }}</td><td><b>{{ "{:,.2f}".format(r.net) }}</b></td></tr>
+{% else %}<tr><td colspan="8">No payslips for {{ month }} yet.</td></tr>{% endfor %}
+{% if rows %}<tr><td colspan="7" style="text-align:right"><b>Total net</b></td><td><b>₹{{ "{:,.2f}".format(total) }}</b></td></tr>{% endif %}</table></div>
+{% endblock %}
