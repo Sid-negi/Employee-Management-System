@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title or "Employee Management System" }}</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--mut:#6b7385;--pri:#3b5bdb;--ok:#2b8a3e;--err:#c92a2a;--bd:#e3e7f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+nav{background:#1c2333;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 16px}
+nav a{color:#cfd6ea;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}nav a:hover{background:#2c3550;color:#fff}
+nav .sp{flex:1}nav .who{font-size:13px;color:#9aa4c0}
+main{max-width:1000px;margin:20px auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;overflow-x:auto}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:17px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
+input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid #cdd3e2;border-radius:6px;background:#fff}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.btn{background:var(--pri);color:#fff;border:0;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+.btn.red{background:var(--err)}.btn.gray{background:#6b7385}.btn.sm{padding:4px 9px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:14px}.flash.ok{background:#e6f4ea;color:var(--ok)}.flash.error{background:#fdeaea;color:var(--err)}
+form.inline{display:inline}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}.form2 input,.form2 select{width:100%}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:#e7ecff;color:var(--pri)}
+</style></head><body>
+{% if user %}<nav>
+<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('employees') }}">Employees</a>
+<a href="{{ url_for('payroll') }}">Payroll</a><a href="{{ url_for('performance') }}">Performance</a>
+{% if can_write %}<a href="{{ url_for('recycle_bin') }}">Recycle Bin</a>{% endif %}
+{% if role == 'admin' %}<a href="{{ url_for('audit') }}">Audit Log</a><a href="{{ url_for('backups') }}">Backups</a><a href="{{ url_for('users') }}">Users</a>{% endif %}
+<span class="sp"></span><span class="who">{{ user }} · <span class="tag">{{ role }}</span></span>
+<form class="inline" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm gray">Logout</button></form>
+</nav>{% endif %}
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main></body></html>
