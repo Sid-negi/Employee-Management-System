@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>Employees</h1>
+<div class="card"><form class="row" method="get">
+<div><label>Search</label><input name="q" value="{{ q }}" placeholder="name, email or code"></div>
+<div><label>Department</label><select name="dept"><option value="">All</option>
+{% for d in departments %}<option {{ 'selected' if d==dept }}>{{ d }}</option>{% endfor %}</select></div>
+<button class="btn">Filter</button>
+{% if can_write %}<a class="btn" href="{{ url_for('add_employee') }}" style="margin-left:auto">+ Add employee</a>{% endif %}
+</form></div>
+<div class="card"><table>
+<tr><th>Code</th><th>Name</th><th>Email</th><th>Phone</th><th>Dept</th><th>Designation</th><th>Salary</th><th>Joined</th>{% if can_write %}<th></th>{% endif %}</tr>
+{% for e in rows %}<tr><td>{{ e.emp_code }}</td><td>{{ e.name }}</td><td>{{ e.email }}</td><td>{{ e.phone }}</td><td>{{ e.department }}</td><td>{{ e.designation }}</td><td>₹{{ "{:,.0f}".format(e.salary) }}</td><td>{{ e.join_date }}</td>
+{% if can_write %}<td><a class="btn sm" href="{{ url_for('edit_employee', eid=e.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('delete_employee', eid=e.id) }}" onsubmit="return confirm('Move {{ e.name|e }} to the Recycle Bin?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm red">Delete</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="9">No employees found.</td></tr>{% endfor %}</table></div>
+{% endblock %}
