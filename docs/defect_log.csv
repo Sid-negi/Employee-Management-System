@@ -1,0 +1,22 @@
+id,date,module,defect,root_cause_category,severity,status,source
+D01,2026-11-01,Employees,Invalid email format accepted,Input Validation,Medium,Fixed,SAMPLE - replace with your own
+D02,2026-11-01,Employees,Phone number with letters accepted,Input Validation,Medium,Fixed,SAMPLE - replace with your own
+D03,2026-11-02,Employees,Salary of zero accepted,Input Validation,High,Fixed,SAMPLE - replace with your own
+D04,2026-11-02,Employees,Future joining date accepted,Input Validation,Low,Fixed,SAMPLE - replace with your own
+D05,2026-11-02,Employees,Name with digits accepted,Input Validation,Low,Fixed,SAMPLE - replace with your own
+D06,2026-11-03,Employees,Duplicate email created second record,Input Validation,High,Fixed,SAMPLE - replace with your own
+D07,2026-11-03,Employees,Blank department saved,Input Validation,Medium,Fixed,SAMPLE - replace with your own
+D08,2026-11-04,Employees,Designation of 1 character accepted,Input Validation,Low,Fixed,SAMPLE - replace with your own
+D09,2026-11-05,Employees,Delete removed record permanently,Data Loss / Recovery,High,Fixed,SAMPLE - replace with your own
+D10,2026-11-05,Backups,No way to undo a bad edit,Data Loss / Recovery,High,Fixed,SAMPLE - replace with your own
+D11,2026-11-06,Backups,Restore could leave half-restored data,Data Loss / Recovery,High,Fixed,SAMPLE - replace with your own
+D12,2026-11-06,Database,Data reset on serverless restart,Data Loss / Recovery,Medium,Open,SAMPLE - replace with your own
+D13,2026-11-07,Access Control,Viewer could open add-employee page,Access Control,High,Fixed,SAMPLE - replace with your own
+D14,2026-11-07,Access Control,Forms had no CSRF protection,Access Control,Medium,Fixed,SAMPLE - replace with your own
+D15,2026-11-08,Payroll,Generating twice created duplicate payslips,Payroll Logic,High,Fixed,SAMPLE - replace with your own
+D16,2026-11-08,Payroll,Tax slab applied to wrong amount,Payroll Logic,Medium,Fixed,SAMPLE - replace with your own
+D17,2026-11-09,Payroll,Invalid month text accepted,Payroll Logic,Low,Fixed,SAMPLE - replace with your own
+D18,2026-11-10,Audit,Failed logins not recorded,Audit / Logging,Medium,Fixed,SAMPLE - replace with your own
+D19,2026-11-10,Audit,Delete action not logged,Audit / Logging,Medium,Fixed,SAMPLE - replace with your own
+D20,2026-11-11,UI,Table overflowed on phone screen,UI / UX,Low,Fixed,SAMPLE - replace with your own
+D21,2026-11-11,UI,Error showed raw traceback,UI / UX,Medium,Fixed,SAMPLE - replace with your own
