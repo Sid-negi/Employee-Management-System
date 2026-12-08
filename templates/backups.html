@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Backups</h1>
+<div class="card"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Create backup now</button></form>
+<p style="font-size:13px;color:var(--mut)">Backups are taken automatically after every change and once a day. The newest 10 are kept.</p></div>
+<div class="card"><table><tr><th>#</th><th>Time</th><th>Trigger</th><th>Size</th><th></th></tr>
+{% for b in rows %}<tr><td>{{ b.id }}</td><td>{{ b.ts }}</td><td>{{ b.label }}</td><td>{{ (b.size/1024)|round(1) }} KB</td><td>
+<form class="inline" method="post" action="{{ url_for('restore_backup', bid=b.id) }}" onsubmit="return confirm('Replace current data with backup #{{ b.id }}?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm red">Restore</button></form></td></tr>
+{% else %}<tr><td colspan="5">No backups yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}
