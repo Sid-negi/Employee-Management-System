@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:380px;margin:60px auto">
+<h1>Employee Management System</h1><p style="color:var(--mut);margin-top:0">Sign in to continue</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" required autofocus style="width:100%">
+<label>Password</label><input name="password" type="password" required style="width:100%">
+<p><button class="btn" style="width:100%">Login</button></p></form>
+<p style="font-size:12px;color:var(--mut)">Demo: admin/admin123 · hr/hr12345 · viewer/viewer123</p></div>
+{% endblock %}
