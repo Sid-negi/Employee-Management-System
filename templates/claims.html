@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Claims</h1>
+{% if role!="viewer" %}<div class="card"><form class="row" method="post">{{ m.csrf() }}{% if can_write %}{{ m.emp(emps) }}{% endif %}{{ m.select("Category","category",["Travel Allowance","Medical Reimbursement","Accommodation","Equipment & Supplies","Client Entertainment"]) }}{{ m.field("Date","claim_date","date",now_date) }}{{ m.field("Amount","amount","number") }}{{ m.field("Description","description",req=false) }}<button class="btn">Submit claim</button></form></div>{% endif %}<div class="card"><table><tr><th>Ref</th><th>Employee</th><th>Category</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr>
+{% for c in rows %}<tr><td>{{ c.ref_code }}</td><td>{{ c.name }}</td><td>{{ c.category }}</td><td>{{ c.claim_date }}</td><td>₹{{ "{:,.2f}".format(c.amount) }}</td><td><span class="tag">{{ c.status }}</span></td><td>{% if can_approve %}{% set u=url_for("claim_action",cid=c.id) %}{% if c.status=="Submitted" %}{{ m.btn(u,"Approve","decision","Approved") }} {{ m.btn(u,"Reject","decision","Rejected") }}{% elif c.status=="Approved" %}{{ m.btn(u,"Mark paid","decision","Paid") }}{% endif %}{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No claims.</td></tr>{% endfor %}</table></div>
+{% endblock %}

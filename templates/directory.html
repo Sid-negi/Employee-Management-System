@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Directory</h1>
+<div class="card"><form class="row">{{ m.field("Search","q",value=q,req=false) }}{{ m.select("Department","dept",[""]+departments,dept) }}{{ m.select("Location","loc",[""]+locations,loc) }}<button class="btn">Search</button></form></div>
+<div class="grid">{% for e in rows %}<div class="stat"><b>{{ e.name }}</b><span>{{ e.designation }}, {{ e.department }}<br>{{ e.location }}<br>{{ e.email }}</span></div>{% else %}<p>No one matches this search.</p>{% endfor %}</div>
+{% endblock %}

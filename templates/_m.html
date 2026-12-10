@@ -1,0 +1,5 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro field(label,name,type="text",value="",req=true) %}<div><label>{{ label }}</label><input type="{{ type }}" name="{{ name }}" value="{{ value }}" {% if type=="number" %}step="any"{% endif %} {% if req %}required{% endif %}></div>{% endmacro %}
+{% macro select(label,name,opts,cur="") %}<div><label>{{ label }}</label><select name="{{ name }}">{% for o in opts %}<option {% if o==cur %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></div>{% endmacro %}
+{% macro emp(emps,blank=none) %}<div><label>Employee</label><select name="employee_id">{% if blank %}<option value="">{{ blank }}</option>{% endif %}{% for e in emps %}<option value="{{ e.id }}" {% if e.id==emp_id and not blank %}selected{% endif %}>{{ e.emp_code }} {{ e.name }}</option>{% endfor %}</select></div>{% endmacro %}
+{% macro btn(url,label,name="",value="") %}<form method="post" action="{{ url }}" style="display:inline">{{ csrf() }}<button class="btn" {% if name %}name="{{ name }}" value="{{ value }}"{% endif %}>{{ label }}</button></form>{% endmacro %}

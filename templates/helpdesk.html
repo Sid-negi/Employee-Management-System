@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Helpdesk</h1>
+{% if role!="viewer" %}<div class="card"><form class="row" method="post">{{ m.csrf() }}<input type="hidden" name="action" value="create">{% if can_write %}{{ m.emp(emps) }}{% endif %}{{ m.field("Subject","subject") }}{{ m.select("Category","category",["HR Query","IT Support","Payroll","Facilities"]) }}{{ m.select("Priority","priority",["Low","Medium","High"],"Medium") }}<button class="btn">Raise ticket</button></form></div>{% endif %}<div class="card"><table><tr><th>Code</th><th>Employee</th><th>Subject</th><th>Priority</th><th>Status</th><th>Resolution</th><th></th></tr>
+{% for t in tickets %}<tr><td>{{ t.ticket_code }}</td><td>{{ t.name }}</td><td>{{ t.subject }}</td><td>{{ t.priority }}</td><td><span class="tag">{{ t.status }}</span></td><td>{{ t.resolution }}</td><td>{% if can_approve %}<form class="row" method="post">{{ m.csrf() }}<input type="hidden" name="ticket_id" value="{{ t.id }}">{{ m.select("Status","status",["Open","In Progress","Resolved"],t.status) }}{{ m.field("Resolution","resolution",value=t.resolution,req=false) }}<button class="btn" name="action" value="resolve">Update</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No tickets.</td></tr>{% endfor %}</table></div>
+{% endblock %}

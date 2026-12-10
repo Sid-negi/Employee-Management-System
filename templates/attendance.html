@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Attendance</h1>
+{% if role!="viewer" %}<div class="card"><form class="row" method="post">{{ m.csrf() }}{% if can_write %}{{ m.emp(emps) }}{% endif %}{{ m.select("Work mode","work_mode",["Office","Work From Home","Field"]) }}<button class="btn" name="action" value="punch_in">Punch in</button><button class="btn" name="action" value="punch_out">Punch out</button></form></div>{% endif %}<div class="card"><table><tr><th>Date</th><th>Employee</th><th>In</th><th>Out</th><th>Mode</th><th>Hours</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{{ r.work_date }}</td><td>{{ r.name }}</td><td>{{ r.punch_in }}</td><td>{{ r.punch_out or "" }}</td><td>{{ r.work_mode }}</td><td>{{ r.hours_worked }}</td><td><span class="tag">{{ r.status }}</span></td></tr>
+{% else %}<tr><td colspan="7">No attendance yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

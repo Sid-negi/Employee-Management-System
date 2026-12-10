@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Assets</h1>
+{% if can_write %}<div class="card"><form class="row" method="post">{{ m.csrf() }}{{ m.field("Asset tag","asset_tag") }}{{ m.field("Name","name") }}{{ m.select("Category","category",["Laptop / Workstation","Mobile / Tablet","Company Vehicle","Access Badge / Keys","Software License"]) }}{{ m.emp(emps,"Unassigned") }}<button class="btn">Add asset</button></form></div>{% endif %}<div class="card"><table><tr><th>Tag</th><th>Name</th><th>Category</th><th>Assigned to</th><th>Status</th><th></th></tr>
+{% for a in rows %}<tr><td>{{ a.asset_tag }}</td><td>{{ a.name }}</td><td>{{ a.category }}</td><td>{{ a.emp_name or "" }}</td><td><span class="tag">{{ a.status }}</span></td><td>{% if can_write %}<form class="row" method="post" action="{{ url_for("assign_asset",aid=a.id) }}">{{ m.csrf() }}{{ m.emp(emps,"Unassigned") }}<button class="btn">Assign</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No assets.</td></tr>{% endfor %}</table></div>
+{% endblock %}

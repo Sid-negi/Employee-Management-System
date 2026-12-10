@@ -1,13 +1,87 @@
 {% extends "base.html" %}{% block body %}
-<h1>Dashboard</h1>
+<h1>HR Operations Dashboard</h1>
 <div class="grid" style="margin-bottom:16px">
-<div class="stat"><b>{{ s.employees }}</b><span>Active employees</span></div>
-<div class="stat"><b>{{ s.depts }}</b><span>Departments</span></div>
-<div class="stat"><b>₹{{ "{:,.0f}".format(s.payroll) }}</b><span>Net payroll {{ s.month }}</span></div>
-<div class="stat"><b>{{ "%.1f"|format(s.rating) if s.rating else "–" }}</b><span>Avg performance (1-5)</span></div>
-<div class="stat"><b style="font-size:15px">{{ s.backup }}</b><span>Last backup</span></div></div>
-{% if recent %}<div class="card"><h2>Recent activity</h2><table>
+  <div class="stat"><b>{{ s.employees }}</b><span>Active employees ({{ s.depts }} depts)</span></div>
+  <div class="stat"><b>{{ s.present_today }}</b><span>Punched in today</span></div>
+  <div class="stat"><b>{{ s.pending_leaves }}</b><span>Pending leave approvals</span></div>
+  <div class="stat"><b>{{ s.open_jobs }} ({{ s.candidates }})</b><span>Open jobs (active candidates)</span></div>
+  <div class="stat"><b>₹{{ "{:,.0f}".format(s.payroll) }}</b><span>Net payroll ({{ s.month }})</span></div>
+  <div class="stat"><b>{{ "%.1f"|format(s.rating) if s.rating else "–" }} / 5</b><span>Avg performance rating</span></div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Time at Work (Today)</h2>
+    {% if my_punch %}
+      <p style="margin:4px 0 10px">Status:
+        {% if my_punch.punch_out %}<span class="tag ok">Punched Out at {{ my_punch.punch_out }} ({{ my_punch.hours_worked }}h)</span>
+        {% else %}<span class="tag warn">Punched In at {{ my_punch.punch_in }} ({{ my_punch.work_mode }})</span>{% endif %}
+      </p>
+    {% else %}
+      <p style="color:var(--mut)">You have not punched in yet today.</p>
+    {% endif %}
+    {% if role != 'viewer' %}
+    <form class="row" method="post" action="{{ url_for('attendance') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <select name="work_mode"><option>Office</option><option>Work From Home</option><option>Client Site</option></select>
+      <button class="btn ok sm" name="action" value="punch_in">Punch In</button>
+      <button class="btn red sm" name="action" value="punch_out">Punch Out</button>
+    </form>
+    {% endif %}
+    <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+    <h2>Quick Launch</h2>
+    <div class="row">
+      <a class="btn sm blue" href="{{ url_for('leaves') }}">Apply Leave</a>
+      <a class="btn sm blue" href="{{ url_for('claims') }}">Submit Claim</a>
+      <a class="btn sm blue" href="{{ url_for('recruitment') }}">ATS Pipeline</a>
+      <a class="btn sm blue" href="{{ url_for('my_info') }}">My Info</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Employees on Leave Today</h2>
+    {% if on_leave_today %}
+      <table><tr><th>Employee</th><th>Dept</th><th>Type</th><th>Until</th></tr>
+      {% for l in on_leave_today %}<tr><td>{{ l.name }}</td><td>{{ l.department }}</td><td>{{ l.leave_type }}</td><td>{{ l.end_date }}</td></tr>{% endfor %}
+      </table>
+    {% else %}
+      <p style="color:var(--mut)">No employees on approved leave today.</p>
+    {% endif %}
+    <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+    <h2>Buzz Latest Posts</h2>
+    {% for p in buzz_latest %}
+      <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd)">
+        <b>{{ p.title }}</b> <span style="font-size:12px;color:var(--mut)">by {{ p.author }}</span>
+        <div style="font-size:13px;color:var(--mut)">{{ p.body[:110] }}{% if p.body|length > 110 %}...{% endif %}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Employee Distribution by Department</h2>
+    {% for d in dept_dist %}
+      <div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ d.department }}</span><b>{{ d.cnt }}</b></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:{{ (d.cnt * 100 / (s.employees or 1))|round }}%"></div></div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h2>Employee Distribution by Location</h2>
+    {% for l in loc_dist %}
+      <div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ l.location }}</span><b>{{ l.cnt }}</b></div>
+        <div class="bar-bg"><div class="bar-fill" style="background:var(--blue);width:{{ (l.cnt * 100 / (s.employees or 1))|round }}%"></div></div>
+      </div>
+    {% endfor %}
+    <p style="font-size:12px;color:var(--mut);margin-top:12px">Last TQM Auto-Backup: <b>{{ s.backup }}</b></p>
+  </div>
+</div>
+
+{% if recent %}<div class="card"><h2>Recent Audit Activity</h2><table>
 <tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr>
-{% for r in recent %}<tr><td>{{ r.ts }}</td><td>{{ r.username }}</td><td>{{ r.action }}</td><td>{{ r.details }}</td></tr>{% endfor %}
+{% for r in recent %}<tr><td>{{ r.ts }}</td><td>{{ r.username }}</td><td><span class="tag">{{ r.action }}</span></td><td>{{ r.details }}</td></tr>{% endfor %}
 </table></div>{% endif %}
 {% endblock %}

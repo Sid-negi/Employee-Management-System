@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Buzz</h1>
+{% if role!="viewer" %}<div class="card"><form class="row" method="post">{{ m.csrf() }}<input type="hidden" name="action" value="post">{{ m.field("Title","title") }}{{ m.field("Message","body") }}<button class="btn">Post</button></form></div>{% endif %}
+{% for p in posts %}<div class="card"><b>{{ p.title }}</b><p>{{ p.body }}</p><span>{{ p.author }}, {{ p.created_at }}. Likes: {{ p.likes }}</span>{% if role!="viewer" %}<form method="post">{{ m.csrf() }}<input type="hidden" name="post_id" value="{{ p.id }}"><button class="btn" name="action" value="like">Like</button></form>{% endif %}</div>{% else %}<p>No posts yet.</p>{% endfor %}
+{% endblock %}

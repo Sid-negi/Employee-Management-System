@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>My info</h1>
+{% if not emp %}<div class="card">This account is not linked to an employee record. Ask an admin to link it on the Users page.</div>{% else %}
+<div class="card"><b>{{ emp.name }}</b> ({{ emp.emp_code }}), {{ emp.designation }}, {{ emp.department }}. Leave balance: {{ emp.leave_balance }} days.</div>
+<div class="card"><form class="row" method="post">{{ m.csrf() }}{{ m.field("Phone","phone",value=emp.phone) }}{{ m.field("Skills","skills",value=emp.skills,req=false) }}{{ m.field("Education","education",value=emp.education,req=false) }}{{ m.field("Emergency contact","emergency_contact",value=emp.emergency_contact,req=false) }}<button class="btn">Save changes</button></form></div><div class="card"><table><tr><th>Asset</th><th>Tag</th></tr>
+{% for a in my_assets %}<tr><td>{{ a.name }}</td><td>{{ a.asset_tag }}</td></tr>
+{% else %}<tr><td colspan="2">No assets assigned.</td></tr>{% endfor %}</table></div><div class="card"><table><tr><th>Task</th><th>Due</th><th>Status</th></tr>
+{% for t in my_tasks %}<tr><td>{{ t.task_title }}</td><td>{{ t.due_date or "" }}</td><td>{{ "Done" if t.is_done else "Open" }}</td></tr>
+{% else %}<tr><td colspan="3">No tasks.</td></tr>{% endfor %}</table></div><div class="card"><table><tr><th>Month</th><th>Net pay</th></tr>
+{% for p in my_payslips %}<tr><td>{{ p.month }}</td><td>₹{{ "{:,.2f}".format(p.net) }}</td></tr>
+{% else %}<tr><td colspan="2">No payslips yet.</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

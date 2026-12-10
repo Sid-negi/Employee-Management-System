@@ -1,9 +1,21 @@
-{% extends "base.html" %}{% block body %}
-<div class="card" style="max-width:380px;margin:60px auto">
-<h1>Employee Management System</h1><p style="color:var(--mut);margin-top:0">Sign in to continue</p>
-<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Username</label><input name="username" required autofocus style="width:100%">
-<label>Password</label><input name="password" type="password" required style="width:100%">
-<p><button class="btn" style="width:100%">Login</button></p></form>
-<p style="font-size:12px;color:var(--mut)">Demo: admin/admin123 · hr/hr12345 · viewer/viewer123</p></div>
+{% extends "base.html" %}{% block auth_body %}
+<div class="card" style="max-width:440px;margin:48px auto">
+<h1>OpenHRMS · Employee System</h1>
+<p style="color:var(--mut);margin-top:0">Sign in with your credentials or test any role below</p>
+<form method="post" id="loginForm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" id="u_in" required autofocus style="width:100%">
+<label>Password</label><input name="password" id="p_in" type="password" required style="width:100%">
+<p><button class="btn" style="width:100%">Sign in</button></p></form>
+<div style="border-top:1px solid var(--bd);padding-top:12px;margin-top:12px">
+  <div style="font-size:12px;color:var(--mut);margin-bottom:8px;font-weight:600">Try a demo role (click to auto-fill):</div>
+  <div class="row">
+    <button type="button" class="btn sm gray" onclick="fillDemo('admin','admin123')">Admin</button>
+    <button type="button" class="btn sm gray" onclick="fillDemo('hr','hr12345')">HR Manager</button>
+    <button type="button" class="btn sm gray" onclick="fillDemo('manager','manager123')">Team Manager</button>
+    <button type="button" class="btn sm gray" onclick="fillDemo('employee','employee123')">Employee (ESS)</button>
+    <button type="button" class="btn sm gray" onclick="fillDemo('viewer','viewer123')">Viewer</button>
+  </div>
+</div>
+</div>
+<script>function fillDemo(u,p){document.getElementById('u_in').value=u;document.getElementById('p_in').value=p;}</script>
 {% endblock %}

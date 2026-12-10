@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}{% block body %}
+<h1>Onboarding and offboarding</h1>
+{% if can_write %}<div class="card"><form class="row" method="post">{{ m.csrf() }}{{ m.emp(emps) }}{{ m.select("Phase","phase",["Onboarding","Offboarding"]) }}{{ m.field("Task","task_title") }}{{ m.field("Due","due_date","date",req=false) }}<button class="btn">Add task</button></form></div>{% endif %}<div class="card"><table><tr><th>Employee</th><th>Phase</th><th>Task</th><th>Due</th><th>Status</th><th></th></tr>
+{% for t in tasks %}<tr><td>{{ t.name }}</td><td>{{ t.phase }}</td><td>{{ t.task_title }}</td><td>{{ t.due_date or "" }}</td><td><span class="tag">{{ "Done" if t.is_done else "Open" }}</span></td><td>{% if role!="viewer" %}{{ m.btn(url_for("toggle_onboarding_task",tid=t.id),"Reopen" if t.is_done else "Mark done") }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No tasks.</td></tr>{% endfor %}</table></div>
+{% endblock %}

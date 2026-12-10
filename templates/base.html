@@ -1,38 +1,110 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title or "Employee Management System" }}</title>
+<title>{{ title or "Enterprise HRMS · BBAT104" }}</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--mut:#6b7385;--pri:#3b5bdb;--ok:#2b8a3e;--err:#c92a2a;--bd:#e3e7f0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-nav{background:#1c2333;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 16px}
-nav a{color:#cfd6ea;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}nav a:hover{background:#2c3550;color:#fff}
-nav .sp{flex:1}nav .who{font-size:13px;color:#9aa4c0}
-main{max-width:1000px;margin:20px auto;padding:0 14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;overflow-x:auto}
-h1{font-size:22px;margin:0 0 12px}h2{font-size:17px;margin:0 0 10px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
-th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
-input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid #cdd3e2;border-radius:6px;background:#fff}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-.btn{background:var(--pri);color:#fff;border:0;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
-.btn.red{background:var(--err)}.btn.gray{background:#6b7385}.btn.sm{padding:4px 9px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
-.flash{padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:14px}.flash.ok{background:#e6f4ea;color:var(--ok)}.flash.error{background:#fdeaea;color:var(--err)}
+:root{
+  --bg:#f4f6fb;--card:#fff;--ink:#1c2333;--mut:#647087;
+  --pri:#e8590c;--pri-dark:#d9480f;--pri-soft:#fff4e6;
+  --blue:#3b5bdb;--ok:#2b8a3e;--err:#c92a2a;--warn:#e67700;--bd:#e3e7f0;
+  --side:#181f2c;--side-hover:#263042;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:236px;background:var(--side);color:#fff;display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:16px 18px;font-weight:700;font-size:17px;border-bottom:1px solid #293347;display:flex;align-items:center;gap:8px}
+.brand span{color:var(--pri)}
+.nav-grp{padding:10px 14px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#7e8ba3;font-weight:700}
+.sidebar a{color:#d3dbee;text-decoration:none;padding:8px 16px;margin:1px 8px;border-radius:7px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.sidebar a:hover{background:var(--side-hover);color:#fff}
+.sidebar a.active{background:var(--pri);color:#fff;font-weight:600}
+.pill{background:#ff922b;color:#181f2c;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);padding:10px 22px;display:flex;align-items:center;gap:12px}
+.topbar .sp{flex:1}
+.topbar .who{font-size:13px;color:var(--mut)}
+main{max-width:1160px;width:100%;margin:20px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px 18px;margin-bottom:16px;overflow-x:auto}
+h1{font-size:22px;margin:0 0 14px}h2{font-size:16px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+input,select,textarea,button{font:inherit;padding:7px 10px;border:1px solid #cdd3e2;border-radius:6px;background:#fff}
+label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 4px;font-weight:500}
+.btn{background:var(--pri);color:#fff;border:0;cursor:pointer;text-decoration:none;display:inline-block;font-size:13.5px;font-weight:500}
+.btn:hover{background:var(--pri-dark)}
+.btn.blue{background:var(--blue)}.btn.ok{background:var(--ok)}.btn.red{background:var(--err)}.btn.gray{background:#647087}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:22px;margin-bottom:2px}.stat span{color:var(--mut);font-size:12.5px}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px}
+.flash.ok{background:#e6f4ea;color:var(--ok)}.flash.error{background:#fdeaea;color:var(--err)}
 form.inline{display:inline}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}.form2 input,.form2 select{width:100%}
-.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:#e7ecff;color:var(--pri)}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.form2 input,.form2 select,.form2 textarea{width:100%}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:#e7ecff;color:var(--blue);font-weight:600}
+.tag.ok{background:#e6f4ea;color:var(--ok)}.tag.warn{background:#fff4e6;color:var(--warn)}.tag.red{background:#fdeaea;color:var(--err)}
+.bar-bg{background:#edf0f7;border-radius:99px;height:8px;overflow:hidden;margin-top:4px}
+.bar-fill{background:var(--pri);height:100%}
+@media(max-width:780px){.layout{flex-direction:column}.sidebar{width:100%;flex-direction:row;flex-wrap:wrap;padding:6px}.nav-grp{display:none}}
 </style></head><body>
-{% if user %}<nav>
-<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('employees') }}">Employees</a>
-<a href="{{ url_for('payroll') }}">Payroll</a><a href="{{ url_for('performance') }}">Performance</a>
-{% if can_write %}<a href="{{ url_for('recycle_bin') }}">Recycle Bin</a>{% endif %}
-{% if role == 'admin' %}<a href="{{ url_for('audit') }}">Audit Log</a><a href="{{ url_for('backups') }}">Backups</a><a href="{{ url_for('users') }}">Users</a>{% endif %}
-<span class="sp"></span><span class="who">{{ user }} · <span class="tag">{{ role }}</span></span>
-<form class="inline" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm gray">Logout</button></form>
-</nav>{% endif %}
+{% if user %}
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span>●</span> OpenHRMS <small style="font-weight:400;font-size:11px;color:#9aa4c0">TQM</small></div>
+  <div class="nav-grp">Core &amp; Self-Service</div>
+  <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">Dashboard</a>
+  <a href="{{ url_for('my_info') }}" class="{{ 'active' if request.endpoint=='my_info' }}">My Info (ESS)</a>
+  <a href="{{ url_for('directory') }}" class="{{ 'active' if request.endpoint=='directory' }}">Directory</a>
+  <a href="{{ url_for('buzz') }}" class="{{ 'active' if request.endpoint=='buzz' }}">Buzz Feed</a>
+
+  <div class="nav-grp">Workforce &amp; Time</div>
+  <a href="{{ url_for('employees') }}" class="{{ 'active' if request.endpoint in ('employees','add_employee','edit_employee') }}">PIM / Employees</a>
+  <a href="{{ url_for('attendance') }}" class="{{ 'active' if request.endpoint=='attendance' }}">Time &amp; Attendance</a>
+  <a href="{{ url_for('leaves') }}" class="{{ 'active' if request.endpoint=='leaves' }}">Leave {% if badge_leaves %}<span class="pill">{{ badge_leaves }}</span>{% endif %}</a>
+  <a href="{{ url_for('payroll') }}" class="{{ 'active' if request.endpoint=='payroll' }}">Payroll</a>
+  <a href="{{ url_for('claims') }}" class="{{ 'active' if request.endpoint=='claims' }}">Expense Claims {% if badge_claims %}<span class="pill">{{ badge_claims }}</span>{% endif %}</a>
+
+  <div class="nav-grp">Talent &amp; Operations</div>
+  <a href="{{ url_for('recruitment') }}" class="{{ 'active' if request.endpoint=='recruitment' }}">Recruitment (ATS)</a>
+  <a href="{{ url_for('onboarding') }}" class="{{ 'active' if request.endpoint=='onboarding' }}">Onboarding / Exit</a>
+  <a href="{{ url_for('performance') }}" class="{{ 'active' if request.endpoint=='performance' }}">Performance &amp; OKR</a>
+  <a href="{{ url_for('assets') }}" class="{{ 'active' if request.endpoint=='assets' }}">Assets &amp; Fleet</a>
+  <a href="{{ url_for('helpdesk') }}" class="{{ 'active' if request.endpoint=='helpdesk' }}">HR/IT Helpdesk {% if badge_tickets %}<span class="pill">{{ badge_tickets }}</span>{% endif %}</a>
+
+  {% if can_write or role == 'admin' %}
+  <div class="nav-grp">Maintenance &amp; TQM</div>
+  {% if can_write %}<a href="{{ url_for('recycle_bin') }}" class="{{ 'active' if request.endpoint=='recycle_bin' }}">Recycle Bin</a>{% endif %}
+  {% if role == 'admin' %}
+  <a href="{{ url_for('audit') }}" class="{{ 'active' if request.endpoint=='audit' }}">Audit Log</a>
+  <a href="{{ url_for('backups') }}" class="{{ 'active' if request.endpoint=='backups' }}">Backups</a>
+  <a href="{{ url_for('users') }}" class="{{ 'active' if request.endpoint=='users' }}">Admin / Users</a>
+  {% endif %}
+  {% endif %}
+</aside>
+<div class="main-wrap">
+  <header class="topbar">
+    <strong style="font-size:14px;color:var(--mut)">Enterprise HR Management System</strong>
+    <span class="sp"></span>
+    <span class="who">Signed in as <b>{{ user }}</b> · <span class="tag">{{ role }}</span></span>
+    <form class="inline" method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn sm gray">Logout</button>
+    </form>
+  </header>
+  <main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+  </main>
+</div>
+</div>
+{% else %}
 <main>
 {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
-{% block body %}{% endblock %}
-</main></body></html>
+{% block auth_body %}{% endblock %}
+</main>
+{% endif %}
+</body></html>
